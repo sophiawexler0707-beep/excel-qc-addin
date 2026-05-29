@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>翻译质检</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1.1/hosted/office.js"></script>
+  <style>
+    :root {
+      --primary: #217346;
+      --primary-hover: #185a36;
+      --bg: #fafafa;
+      --card: #ffffff;
+      --border: #e5e5e5;
+      --text: #222;
+      --muted: #777;
+      --err: #c00;
+      --ok-bg: #e9f5ea;
+      --err-bg: #fdecea;
+      --header-bg: #f0f4f8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", -apple-system, system-ui, sans-serif;
+      margin: 0; padding: 12px;
+      font-size: 13px; color: var(--text);
+      background: var(--bg);
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 600;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-weight: 600;
+      font-size: 13px;
+      color: #333;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section-title::before {
+      content: "";
+      width: 3px;
+      height: 14px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+    .row { margin-bottom: 8px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .row:last-child { margin-bottom: 0; }
+    .label { color: #555; min-width: 70px; }
+    .value {
+      font-family: Consolas, "SF Mono", monospace;
+      background: #f3f3f3;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 12px;
+    }
+    label { cursor: pointer; user-select: none; display: inline-flex; align-items: center; gap: 4px; }
+    input[type="text"], input[type="password"], input:not([type]), select {
+      padding: 4px 8px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+      font-size: 13px;
+      font-family: inherit;
+      background: #fff;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: 0;
+      padding: 5px 12px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    button:hover:not(:disabled) { background: var(--primary-hover); }
+    button:disabled { background: #aaa; cursor: not-allowed; }
+    button.secondary {
+      background: #fff;
+      color: #333;
+      border: 1px solid #ccc;
+    }
+    button.secondary:hover:not(:disabled) { background: #f5f5f5; }
+    .muted { color: var(--muted); font-size: 11px; }
+    .err { color: var(--err); }
+    details summary { cursor: pointer; user-select: none; outline: none; }
+    details[open] summary { margin-bottom: 6px; }
+    .check-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px 12px;
+    }
+    .check-grid label { padding: 2px 0; }
+    .indent { margin-left: 22px; padding-left: 6px; border-left: 2px solid #e0e0e0; }
+    .run-btn {
+      width: 100%;
+      padding: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    pre { margin: 0; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>
