@@ -5,6 +5,7 @@
 
 ## 文档
 
+- [INSTALL.md](./INSTALL.md) — **个人本机一次性安装**（推荐，类似 .xlam 体验）
 - [DEPLOY.md](./DEPLOY.md) — 给**部署者**:打包、托管、生成 manifest
 - [USER.md](./USER.md) — 给**最终用户**:如何安装和使用
 
